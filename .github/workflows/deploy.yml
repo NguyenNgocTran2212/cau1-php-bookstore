@@ -21,10 +21,14 @@ jobs:
 
       # --- CACH 1: Deploy qua Render (Docker Web Service) ---
       - name: Trigger Deploy to Render Hosting
-        if: env.RENDER_DEPLOY_HOOK != ''
         env:
           RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
-        run: curl -fsSL -X POST "$RENDER_DEPLOY_HOOK"
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "Chua cau hinh secret RENDER_DEPLOY_HOOK! Hay them trong Settings -> Secrets -> Actions."
+            exit 1
+          fi
+          curl -fsSL -X POST "$RENDER_DEPLOY_HOOK"
 
       # --- CACH 2: Neu dung Hosting PHP truyen thong co FTP (bo comment ben duoi) ---
       # - name: Deploy via FTP

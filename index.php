@@ -31,7 +31,7 @@ $filtered = array_filter($books, function ($book) use ($keyword) {
 <body>
   <header>
     <div>
-      <h1>PHP Bookstore</h1>
+      <h1>PHP Bookstore v1.1</h1>
       <small>Deploy tu dong qua GitHub Actions (CI/CD)</small>
     </div>
     <form class="search-box" method="GET">
